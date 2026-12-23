@@ -1,7 +1,7 @@
 // 1. Find the largest number in an array without `Math.max`.
 
-const arr = [5, 6, 9, 4, 12, 11, 18];
-let bigNumber = 0;
+const arr = [5, 6, 9, 4, 12, 11, 18, -10];
+let bigNumber = arr[0];
 
 for (const num of arr) {
   if (bigNumber < num) bigNumber = num;
@@ -16,7 +16,9 @@ let newWord = "";
 for (const letter of str) {
   newWord = letter + newWord;
   if (newWord === str) {
-    console.log("this is a palindrome word");
+    console.log("palindrome");
+  } else {
+    console.log("not a palindrome");
   }
 }
 console.log(newWord);
@@ -67,17 +69,21 @@ function makeCounter() {
 
 const counter = makeCounter();
 console.log(counter());
+console.log(counter());
+console.log(counter());
 
 // 6. Use `async/await` to fetch `https://jsonplaceholder.typicode.com/users` and print the names. Handle errors with `try/catch`.
 
 async function dataLoad() {
   try {
     const response = await fetch("https://jsonplaceholder.typicode.com/users");
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+
     const data = await response.json();
     const userNames = data.map((user) => user.name);
     console.log(userNames);
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
 }
 
